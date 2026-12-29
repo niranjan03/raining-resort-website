@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  /* Raining Resort Signature Brand Palette */
+  --color-forest: #052a0b;
+  --color-forest-mid: #0e3614;
+  --color-forest-soft: #184720;
+  --color-gold: #c4933a;
+  --color-gold-light: #c9a24d;
+  --color-gold-bright: #e0bd6d;
+  --color-mist: #f3f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #122624;
+  --color-ink-muted: #455c59;
+  --color-border-soft: #cfe0dc;
+
+  /* Editorial & Secondary Home Theme Tokens */
+  --color-royal-deep: #041e08;
+  --color-royal-card: #0c2e12;
+  --color-royal-gold: #d4a843;
+  --color-royal-cream: #e8e2d2;
+
+  --color-ivory: #faf7f2;
+  --color-ivory-soft: #f0ebe1;
+  --color-olive: #2c3e2d;
+  --color-bronze: #9e6b43;
+  --color-ivory-border: #ded7c9;
+
+  --color-obsidian: #121614;
+  --color-obsidian-card: #1b211e;
+  --color-obsidian-mist: #ebf0ec;
+  --color-sage-accent: #7c9a86;
+  --color-champagne: #d6ba7c;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-crest: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-mist);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid #c9a24d;
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-luxury {
+  font-family: var(--font-serif);
+}
+
+.font-crest {
+  font-family: var(--font-crest);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+/* Luxury gold gradient helpers */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #d8b566 0%, #c4933a 55%, #b17f28 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #e5c678 0%, #c9a24d 50%, #c4933a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle luxury motion */
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes softModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-soft-fade-up {
+  animation: softFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gentle-zoom {
+  animation: gentleZoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: softModalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-soft-fade-up,
+  .animate-gentle-zoom,
+  .animate-modal-in {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where used for horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
